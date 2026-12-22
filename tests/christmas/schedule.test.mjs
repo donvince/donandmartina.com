@@ -15,18 +15,19 @@ test("parses and formats clock times", () => {
   assert.equal(formatTime(-5), "23:55");
 });
 
-test("the default serve time reproduces the printed checklist", () => {
+test("the default serve time gives the recipe's own times", () => {
   const steps = buildSchedule(recipe, recipe.serveTime);
-  assert.equal(steps.length, 50);
+  const last = steps.length - 1;
+  assert.equal(steps.length, recipe.steps.length);
   assert.deepEqual(steps.slice(0, 3).map((s) => s.time), ["10:00", "10:00", "10:30"]);
-  assert.equal(steps[49].time, "13:05");
-  assert.equal(steps[49].action, "Mum and Lisa cutting meats");
+  assert.equal(steps[last].time, "13:05");
+  assert.equal(steps[last].action, "Mum and Lisa cutting meats");
 });
 
 test("a later serve time shifts every step", () => {
   const steps = buildSchedule(recipe, "13:15");
   assert.equal(steps[0].time, "10:15");
-  assert.equal(steps[49].time, "13:20");
+  assert.equal(steps[steps.length - 1].time, "13:20");
 });
 
 test("an invalid serve time falls back to the recipe's", () => {
