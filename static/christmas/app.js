@@ -1,4 +1,4 @@
-import { buildSchedule, parseRuns } from "./schedule.js";
+import { buildSchedule, formatTime, parseRuns, parseTime } from "./schedule.js";
 
 const titleEl = document.getElementById("title");
 const serveTimeEl = document.getElementById("serveTime");
@@ -17,6 +17,20 @@ function actionCell(action) {
     }
   }
   return cell;
+}
+
+const SERVE_PARAM = "serve_at";
+
+function serveTimeFromUrl() {
+  const minutes = parseTime(new URLSearchParams(location.search).get(SERVE_PARAM));
+  return minutes === null ? null : formatTime(minutes);
+}
+
+function saveServeTimeToUrl(serveTime) {
+  const url = new URL(location.href);
+  url.searchParams.set(SERVE_PARAM, serveTime);
+  url.search = url.searchParams.toString().replaceAll("%3A", ":");
+  history.replaceState(null, "", url);
 }
 
 function serveTimeInput(value, onChange) {
@@ -45,13 +59,20 @@ function render(recipe) {
     return cell;
   });
 
+  const initialServeTime = serveTimeFromUrl() ?? recipe.serveTime;
+
   function update(serveTime) {
     buildSchedule(recipe, serveTime).forEach((step, index) => {
       timeCells[index].textContent = step.time;
     });
   }
 
-  serveTimeEl.replaceChildren(serveTimeInput(recipe.serveTime, update));
+  serveTimeEl.replaceChildren(
+    serveTimeInput(initialServeTime, (serveTime) => {
+      update(serveTime);
+      saveServeTimeToUrl(serveTime);
+    }),
+  );
   stepsEl.replaceChildren(
     ...recipe.steps.map((step, index) => {
       const row = document.createElement("tr");
@@ -59,7 +80,7 @@ function render(recipe) {
       return row;
     }),
   );
-  update(recipe.serveTime);
+  update(initialServeTime);
 }
 
 async function start() {
