@@ -62,7 +62,7 @@ h1 {
 }
 
 .serve-time {
-  width: 5.3ch;
+  field-sizing: content;
   margin: 0;
   padding: 0;
   border: 0;
@@ -74,6 +74,12 @@ h1 {
   font-variant-numeric: tabular-nums;
   vertical-align: baseline;
   cursor: pointer;
+}
+
+@supports not (field-sizing: content) {
+  .serve-time {
+    width: 5.3ch;
+  }
 }
 
 .serve-time::-webkit-datetime-edit,
