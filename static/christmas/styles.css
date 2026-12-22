@@ -61,6 +61,36 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.start-time {
+  width: 6.5ch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed #888;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+  cursor: pointer;
+}
+
+.start-time::-webkit-datetime-edit,
+.start-time::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+.start-time:hover,
+.start-time:focus {
+  background: #fff6d6;
+  outline: none;
+}
+
+.start-time::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
 .load-error {
   color: #a00;
 }
@@ -74,6 +104,10 @@ h1 {
   .sheet {
     max-width: none;
     padding: 0;
+  }
+
+  .start-time {
+    border-bottom: 0;
   }
 
   .checklist thead {

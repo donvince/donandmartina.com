@@ -19,22 +19,50 @@ function actionCell(action) {
   return cell;
 }
 
-function render(recipe, startTime) {
-  const schedule = buildSchedule(recipe, startTime);
+function startTimeInput(value, onChange) {
+  const input = document.createElement("input");
+  input.type = "time";
+  input.className = "start-time";
+  input.value = value;
+  input.required = true;
+  input.title = "Change the start time to shift every time on the list";
+  input.setAttribute("aria-label", "Start time");
+  input.addEventListener("input", () => {
+    if (input.validity.valid && input.value) onChange(input.value);
+  });
+  return input;
+}
+
+// Rows are built once; changing the start time only rewrites the time cells,
+// so the start time input keeps focus while it is being edited.
+function render(recipe) {
   titleEl.textContent = recipe.title;
-  serveTimeEl.textContent = schedule.serveTime;
   document.title = recipe.title;
 
+  const timeCells = recipe.steps.map(() => {
+    const cell = document.createElement("td");
+    cell.className = "time-col";
+    return cell;
+  });
+
+  function update(startTime) {
+    const schedule = buildSchedule(recipe, startTime);
+    serveTimeEl.textContent = schedule.serveTime;
+    schedule.steps.forEach((step, index) => {
+      if (index === 0) return;
+      timeCells[index].textContent = step.time;
+    });
+  }
+
+  timeCells[0].append(startTimeInput(recipe.startTime, update));
   stepsEl.replaceChildren(
-    ...schedule.steps.map((step) => {
+    ...recipe.steps.map((step, index) => {
       const row = document.createElement("tr");
-      const time = document.createElement("td");
-      time.className = "time-col";
-      time.textContent = step.time;
-      row.append(time, actionCell(step.action));
+      row.append(timeCells[index], actionCell(step.action));
       return row;
     }),
   );
+  update(recipe.startTime);
 }
 
 async function start() {
@@ -42,7 +70,7 @@ async function start() {
     const response = await fetch("/christmas/recipe.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const recipe = await response.json();
-    render(recipe, recipe.startTime);
+    render(recipe);
   } catch (error) {
     console.error(error);
     loadErrorEl.hidden = false;
