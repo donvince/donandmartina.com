@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Christmas Lunch Minute Checklist</title>
+    <link rel="stylesheet" href="/christmas/styles.css" />
+  </head>
+  <body>
+    <main class="sheet">
+      <h1>
+        <span id="title">Christmas Lunch Minute Checklist</span>
+        <span class="serve">(Serve at <span id="serveTime">13:00</span>)</span>
+      </h1>
+      <table class="checklist">
+        <thead>
+          <tr>
+            <th class="time-col" scope="col">Time</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody id="steps"></tbody>
+      </table>
+      <p id="loadError" class="load-error" role="alert" hidden>Could not load the recipe.</p>
+    </main>
+    <script type="module" src="/christmas/app.js"></script>
+  </body>
+</html>

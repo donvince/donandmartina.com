@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --ink: #222;
+  --rule: #cfcfcf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.35;
+}
+
+.sheet {
+  max-width: 190mm;
+  margin: 0 auto;
+  padding: 16mm 8mm;
+}
+
+h1 {
+  margin: 0 0 6mm;
+  font-size: 14pt;
+  font-weight: 700;
+}
+
+.checklist {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.checklist th,
+.checklist td {
+  padding: 2mm 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.checklist thead th {
+  padding-bottom: 2mm;
+  border-bottom: 1.5px solid var(--ink);
+  font-weight: 400;
+}
+
+.checklist tbody td {
+  border-bottom: 1px dotted var(--rule);
+}
+
+.checklist tr {
+  break-inside: avoid;
+}
+
+.time-col {
+  width: 17mm;
+  padding-left: 4mm;
+  font-variant-numeric: tabular-nums;
+}
+
+.load-error {
+  color: #a00;
+}
+
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  .sheet {
+    max-width: none;
+    padding: 0;
+  }
+
+  .checklist thead {
+    display: table-header-group;
+  }
+}
