@@ -38,7 +38,7 @@ h1 {
 .checklist td {
   padding: 2mm 0;
   text-align: left;
-  vertical-align: top;
+  vertical-align: baseline;
 }
 
 .checklist thead th {
@@ -61,8 +61,8 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.start-time {
-  width: 6.5ch;
+.serve-time {
+  width: 5.3ch;
   margin: 0;
   padding: 0;
   border: 0;
@@ -72,22 +72,22 @@ h1 {
   font: inherit;
   line-height: inherit;
   font-variant-numeric: tabular-nums;
-  vertical-align: top;
+  vertical-align: baseline;
   cursor: pointer;
 }
 
-.start-time::-webkit-datetime-edit,
-.start-time::-webkit-datetime-edit-fields-wrapper {
+.serve-time::-webkit-datetime-edit,
+.serve-time::-webkit-datetime-edit-fields-wrapper {
   padding: 0;
 }
 
-.start-time:hover,
-.start-time:focus {
+.serve-time:hover,
+.serve-time:focus {
   background: #fff6d6;
   outline: none;
 }
 
-.start-time::-webkit-calendar-picker-indicator {
+.serve-time::-webkit-calendar-picker-indicator {
   display: none;
 }
 
@@ -106,7 +106,7 @@ h1 {
     padding: 0;
   }
 
-  .start-time {
+  .serve-time {
     border-bottom: 0;
   }
 

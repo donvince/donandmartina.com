@@ -19,22 +19,22 @@ function actionCell(action) {
   return cell;
 }
 
-function startTimeInput(value, onChange) {
+function serveTimeInput(value, onChange) {
   const input = document.createElement("input");
   input.type = "time";
-  input.className = "start-time";
+  input.className = "serve-time";
   input.value = value;
   input.required = true;
-  input.title = "Change the start time to shift every time on the list";
-  input.setAttribute("aria-label", "Start time");
+  input.title = "Change the serve time to shift every time on the list";
+  input.setAttribute("aria-label", "Serve time");
   input.addEventListener("input", () => {
     if (input.validity.valid && input.value) onChange(input.value);
   });
   return input;
 }
 
-// Rows are built once; changing the start time only rewrites the time cells,
-// so the start time input keeps focus while it is being edited.
+// Rows are built once; changing the serve time only rewrites the time cells,
+// so the serve time input keeps focus while it is being edited.
 function render(recipe) {
   titleEl.textContent = recipe.title;
   document.title = recipe.title;
@@ -45,16 +45,13 @@ function render(recipe) {
     return cell;
   });
 
-  function update(startTime) {
-    const schedule = buildSchedule(recipe, startTime);
-    serveTimeEl.textContent = schedule.serveTime;
-    schedule.steps.forEach((step, index) => {
-      if (index === 0) return;
+  function update(serveTime) {
+    buildSchedule(recipe, serveTime).forEach((step, index) => {
       timeCells[index].textContent = step.time;
     });
   }
 
-  timeCells[0].append(startTimeInput(recipe.startTime, update));
+  serveTimeEl.replaceChildren(serveTimeInput(recipe.serveTime, update));
   stepsEl.replaceChildren(
     ...recipe.steps.map((step, index) => {
       const row = document.createElement("tr");
@@ -62,7 +59,7 @@ function render(recipe) {
       return row;
     }),
   );
-  update(recipe.startTime);
+  update(recipe.serveTime);
 }
 
 async function start() {
