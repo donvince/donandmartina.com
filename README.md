@@ -20,6 +20,7 @@ That handler explicitly bypasses authentication for:
 
 - `/` and `/index.html`, so the homepage is public
 - `/robots.txt`, which excludes `/shopping/` from crawlers
+- `/christmas` and everything under `/christmas/` (the Christmas lunch checklist and its `recipe.json`)
 - `/login`, which redirects to the Cognito Hosted UI and returns to `?returnTo=` (a same-site path) or `/diary/` after sign-in
 - `/callback`
 - `/logout`

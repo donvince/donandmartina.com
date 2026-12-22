@@ -128,6 +128,22 @@ describe('handler routing', () => {
     expect(handleGuard).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['/christmas', '/christmas/index.html'],
+    ['/christmas/', '/christmas/index.html'],
+    ['/christmas/recipe.json', '/christmas/recipe.json'],
+  ])('serves the Christmas checklist at %s without calling guard', async (uri, expected) => {
+    const result = await handler(makeEvent(uri));
+    expect(result.uri).toBe(expected);
+    expect(handleGuard).not.toHaveBeenCalled();
+  });
+
+  it('does not make paths that merely start with christmas public', async () => {
+    authenticate();
+    await handler(makeEvent('/christmas-secrets/'));
+    expect(handleGuard).toHaveBeenCalled();
+  });
+
   it.each(['/shopping', '/shopping/', '/shopping/index.html'])(
     'requires sign-in for the shopping app at %s',
     async (uri) => {
@@ -220,9 +236,12 @@ describe('_isPublicHomepage', () => {
 });
 
 describe('_isPublicPath', () => {
-  it('only makes the homepage and robots.txt public', () => {
+  it('only makes the homepage, robots.txt and the Christmas checklist public', () => {
     expect(_isPublicPath('/')).toBe(true);
     expect(_isPublicPath('/robots.txt')).toBe(true);
+    expect(_isPublicPath('/christmas/')).toBe(true);
+    expect(_isPublicPath('/christmas')).toBe(true);
+    expect(_isPublicPath('/christmas-secrets/')).toBe(false);
     expect(_isPublicPath('/shopping/')).toBe(false);
     expect(_isPublicPath('/diary/')).toBe(false);
   });

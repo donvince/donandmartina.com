@@ -17,8 +17,13 @@ function isPublicHomepage(uri) {
   return uri === '/' || uri === '/index.html';
 }
 
+// The Christmas checklist page and its recipe.json are open to anyone with the link.
+function isPublicChristmas(uri) {
+  return uri === '/christmas' || uri.startsWith('/christmas/');
+}
+
 function isPublicPath(uri) {
-  return isPublicHomepage(uri) || uri === '/robots.txt';
+  return isPublicHomepage(uri) || uri === '/robots.txt' || isPublicChristmas(uri);
 }
 
 // The site is served from a private S3 bucket via CloudFront Origin Access
