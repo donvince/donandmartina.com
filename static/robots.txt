@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /shopping/
+Disallow: /christmas/
