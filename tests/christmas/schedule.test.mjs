@@ -15,24 +15,22 @@ test("parses and formats clock times", () => {
   assert.equal(formatTime(-5), "23:55");
 });
 
-test("the default start time reproduces the printed checklist", () => {
-  const { serveTime, steps } = buildSchedule(recipe, recipe.startTime);
-  assert.equal(serveTime, "13:00");
+test("the default serve time reproduces the printed checklist", () => {
+  const steps = buildSchedule(recipe, recipe.serveTime);
   assert.equal(steps.length, 50);
   assert.deepEqual(steps.slice(0, 3).map((s) => s.time), ["10:00", "10:00", "10:30"]);
   assert.equal(steps[49].time, "13:05");
   assert.equal(steps[49].action, "Mum and Lisa cutting meats");
 });
 
-test("a later start shifts every time and the serve time", () => {
-  const { serveTime, steps } = buildSchedule(recipe, "10:15");
-  assert.equal(serveTime, "13:15");
+test("a later serve time shifts every step", () => {
+  const steps = buildSchedule(recipe, "13:15");
   assert.equal(steps[0].time, "10:15");
   assert.equal(steps[49].time, "13:20");
 });
 
-test("an invalid start time falls back to the recipe's", () => {
-  assert.equal(buildSchedule(recipe, "").steps[0].time, "10:00");
+test("an invalid serve time falls back to the recipe's", () => {
+  assert.equal(buildSchedule(recipe, "")[0].time, "10:00");
 });
 
 test("splits bold markers into runs", () => {

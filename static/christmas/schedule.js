@@ -1,4 +1,5 @@
-// Turns the recipe's offsets (minutes after the start time) into clock times.
+// Turns the recipe's offsets (minutes relative to the serve time, so negative
+// before serving) into clock times.
 
 const DAY = 24 * 60;
 
@@ -18,15 +19,12 @@ export function formatTime(totalMinutes) {
   return `${hours}:${minutes}`;
 }
 
-export function buildSchedule(recipe, startTime) {
-  const start = parseTime(startTime) ?? parseTime(recipe.startTime);
-  return {
-    serveTime: formatTime(start + recipe.serveOffset),
-    steps: recipe.steps.map((step) => ({
-      time: formatTime(start + step.offset),
-      action: step.action,
-    })),
-  };
+export function buildSchedule(recipe, serveTime) {
+  const serve = parseTime(serveTime) ?? parseTime(recipe.serveTime);
+  return recipe.steps.map((step) => ({
+    time: formatTime(serve + step.offset),
+    action: step.action,
+  }));
 }
 
 // Splits "Preheat **main oven** to 180°C" into plain and bold runs.
