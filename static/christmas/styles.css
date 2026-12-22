@@ -55,38 +55,9 @@ h1 {
   break-inside: avoid;
 }
 
-.check-col {
-  width: 7mm;
-}
-
-.checklist input[type="checkbox"] {
-  display: block;
-  width: 3.2mm;
-  height: 3.2mm;
-  margin: 0.6mm 0 0;
-  border: 1px solid var(--ink);
-  border-radius: 0.5mm;
-  background: #fff;
-  appearance: none;
-  cursor: pointer;
-  print-color-adjust: exact;
-}
-
-.checklist input[type="checkbox"]:checked {
-  background: var(--ink);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 .time-col {
-  width: 14mm;
+  width: 17mm;
+  padding-left: 4mm;
   font-variant-numeric: tabular-nums;
 }
 

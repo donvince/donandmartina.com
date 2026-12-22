@@ -33,16 +33,6 @@ function saveServeTimeToUrl(serveTime) {
   history.replaceState(null, "", url);
 }
 
-function checkCell(action) {
-  const cell = document.createElement("td");
-  cell.className = "check-col";
-  const box = document.createElement("input");
-  box.type = "checkbox";
-  box.setAttribute("aria-label", `Done: ${action.replaceAll("**", "")}`);
-  cell.append(box);
-  return cell;
-}
-
 function serveTimeInput(value, onChange) {
   const input = document.createElement("input");
   input.type = "time";
@@ -86,7 +76,7 @@ function render(recipe) {
   stepsEl.replaceChildren(
     ...recipe.steps.map((step, index) => {
       const row = document.createElement("tr");
-      row.append(checkCell(step.action), timeCells[index], actionCell(step.action));
+      row.append(timeCells[index], actionCell(step.action));
       return row;
     }),
   );
