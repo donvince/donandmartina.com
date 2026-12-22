@@ -60,6 +60,9 @@ jobs:
       - name: Test shopping app model
         run: node --test tests/shopping/*.test.mjs
 
+      - name: Test Christmas checklist schedule
+        run: node --test tests/christmas/*.test.mjs
+
   # Create the allow-list parameter before publishing a Lambda that reads it.
   # The called workflow can also be dispatched directly for list-only changes.
   access-config:
